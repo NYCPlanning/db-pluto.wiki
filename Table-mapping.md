@@ -63,5 +63,15 @@
 + Gets created in create_rpad_geo.sql
 + Contains one record from `dof_pts_propmaster` for each BBL that has the largest curavt_act (primarily) and land_area (secondarily). Each record has all attributes from dof_pts_propmaster as well as data from pluto_input_geocodes, joined on BBL
 + Several attributes get overwritten in create_rpad_geo.sql to rename and format
++ x-coord and y-coord get backfilled with coordinates extracted from a point created from latitude and longitude
++ Gets updated in zerovacantlots.sql to set bfft, bdft, stort, and bldgs to 0 where bldgcl starts with V
++ Gets updated in lotarea.sql where 
+
+**`pluto_temp_qc_not_geocoded`:**
++ Created in geocode_not_geocoded.sql
++ Contains records from `pluto_rpad_geo` that has a NULL cd but a non-NULL BBL, ordered by bbl
++ Gets output as output/qc_notgeocoded.csv
+
+
 
 
