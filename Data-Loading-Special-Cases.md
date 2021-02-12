@@ -17,9 +17,21 @@ This is the main file for PTS, note that the original PTS file has 140 columns, 
 This is the main geocoding input for PLUTO. DOF usually has out of sync address information compared to DCP, so we geocode BBL from PTS instead of addresses. The workflow follows: pass PTS BBL through the BL function -> get Address from BL function, then pass it into 1A+1E/1B -> Get Lat Lon and other information. Please checkout [`pluto_build/python/geocode.py`](https://github.com/NYCPlanning/db-pluto/blob/master/pluto_build/python/geocode.py) for more information. 
 
 ## CAMA
+overall workflow:
+ - get data from sftp
+ - unzip
+ - data cleaning (remove extra columns, remove special characters)
+ - pass data into postgres (in the workflow files, they are temporary postgres containers created by github actions)
+ - export data to csv (`cama.csv`), upload to a temporary location in digitalocean
+ - load data to data library using `action-library-archive`
 ### `pluto_input_cama_dof`
 We receive the CAMA file from DOF via SFTP.
 
 ## Number of Buildings
+overall workflow:
+ - pull bin info from opendata using the socrata API
+ - geocode BIN to BBL
+ - load data to data library using `action-library-archive`
+
 ### `pluto_input_numbldgs`
 To enhance number of buildings on a lot, we are geocoding BIN information from building footprints and group by BBL to get a more up-to-date count of number of buildings [`pluto_build/python/numbldgs.py`](https://github.com/NYCPlanning/db-pluto/blob/master/pluto_build/python/numbldgs.py)
